@@ -104,7 +104,7 @@ float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.12,.12,.82),ark*.78);o=vec4(c*
   let en, yuk, don = -aci[0] + .32, hiz = 0, tut = null, gor = true, t0 = 0, son = 0, oy = scrollY, fx = 0, fy = 0, cx = 0, cy = 0, mob, boy;
   const olc = () => { const b = tuval.getBoundingClientRect(), r = Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 1.75); en = b.width; yuk = b.height; mob = en < 700; tuval.width = en * r; tuval.height = yuk * r; g.viewport(0, 0, tuval.width, tuval.height);
     // öndeki kartın boyu: başlığın altında kalan yere göre
-    const ust = $('.altta').getBoundingClientRect().bottom - b.top, bosluk = yuk - ust; boy = Math.max(mob ? 190 : 230, Math.min(bosluk * .86, en * (mob ? .56 : .3))); tuval.oy = 1 - 2 * (ust + bosluk * (mob ? .6 : .62)) / yuk; };
+    const ust = $('.altta').getBoundingClientRect().bottom - b.top, bosluk = yuk - ust; boy = Math.min(en * (mob ? .56 : .3), Math.max(mob ? 190 : en * .215, bosluk * .86)); tuval.oy = 1 - 2 * (ust + bosluk * (mob ? .6 : .62)) / yuk; };
   const ciz = t => {
     const dt = Math.min(50, t - son) / 1000; son = t; if (!t0) t0 = t;
     if (dt > .045) { if (++agir > 25) yavas = true; } else agir = Math.max(0, agir - 1);
