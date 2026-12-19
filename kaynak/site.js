@@ -74,6 +74,8 @@ if (tas) {
 
 // 3B halka: konsept siteler bir silindirin yüzeyinde döner (kütüphanesiz WebGL)
 const tuval = $('.halka');
+const kok = $('link[rel=icon]').getAttribute('href').replace('favicon.svg', ''), inen = {};
+const indir = f => inen[f] ??= fetch(kok + f).then(r => r.blob());
 const halka = async () => {
   const g = tuval.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true });
   if (!g) return tuval.parentNode.classList.add('duran'); // ekran kartı yok: hazır görüntü
@@ -94,10 +96,11 @@ float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.12,.12,.82),ark*.78);o=vec4(c*
   const N = 24, v = []; for (let i = 0; i <= N; i++) v.push(i / N, 1, i / N, 0);
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array(v), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
   g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
-  const kok = $('link[rel=icon]').getAttribute('href').replace('favicon.svg', ''), K = Object.keys(S);
-  const doku = async (f) => { const i = await createImageBitmap(await (await fetch(kok + f)).blob(), innerWidth < 800 ? { resizeWidth: f.endsWith('-m.jpg') ? 300 : 800, resizeQuality: 'high' } : {}); await new Promise(b => setTimeout(b, 30)); const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, i); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); const an = g.getExtension('EXT_texture_filter_anisotropic'); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; };
+  const K = Object.keys(S);
+  const doku = async (f) => { const i = await createImageBitmap(await indir(f), innerWidth < 800 ? { resizeWidth: f.endsWith('-m.jpg') ? 300 : 800, resizeQuality: 'high' } : {}); await new Promise(b => setTimeout(b, 30)); const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, i); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); const an = g.getExtension('EXT_texture_filter_anisotropic'); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; };
   // geniş ve telefon görünümleri dönüşümlü dizilir
   const kart = []; for (let i = 0; i < 5; i++) kart.push([K[i], 1.6, 'kon-' + K[i] + '.jpg'], [K[(i + 2) % 5], .4875, 'kon-' + K[(i + 2) % 5] + '-m.jpg']);
+  kart.forEach(k => indir(k[2]).catch(() => {})); // hepsi aynı anda iner, sırayla ekran kartına yüklenir
   let D; try { D = []; for (const k of kart) D.push(await doku(k[2])); } catch { return; }
   const ara = .17, top = kart.reduce((s, k) => s + k[1] + ara, 0), R = top / (2 * Math.PI);
   let x = 0; const aci = kart.map(k => { const m = x + k[1] / 2; x += k[1] + ara; return m / R; });
@@ -108,7 +111,7 @@ float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.12,.12,.82),ark*.78);o=vec4(c*
   const ciz = t => {
     const dt = Math.min(50, t - son) / 1000; son = t; if (!t0) t0 = t;
     if (dt > .045) { if (++agir > 25) yavas = true; } else agir = Math.max(0, agir - 1);
-    const ac = yavas ? 1 : 1 - (1 - Math.min(1, (t - t0) / 1600)) ** 4;
+    const ac = 1;
     if (!tut && !yavas) { hiz += (.11 - hiz) * Math.min(1, dt * 1.6); don += hiz * dt; }
     cx += (fx - cx) * .06; cy += (fy - cy) * .06;
     // uz: kamera uzaklığı, f: odak; öndeki kart tam "boy" piksel olur
@@ -135,9 +138,9 @@ float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.12,.12,.82),ark*.78);o=vec4(c*
   tuval.classList.add('hazir'); tuval.parentNode.classList.remove('duran');
 };
 if (tuval) {
-  // telefonda önce hazır görüntü; halka ilk dokunuşta ya da kaydırmada canlanır
+  // hazır görüntü HTML'de durur, halka hazır olunca yerini ona bırakır; telefonda halka ilk dokunuşta ya da kaydırmada canlanır
   const b = () => { if (b.o) return; b.o = 1; (window.requestIdleCallback || setTimeout)(halka); };
-  const hazir = () => { if (innerWidth >= 800) return b(); tuval.parentNode.classList.add('duran'); ['pointerdown', 'scroll'].forEach(o => addEventListener(o, b, { once: true, passive: true })); };
+  const hazir = () => { if (innerWidth >= 800) return b(); ['pointerdown', 'scroll'].forEach(o => addEventListener(o, b, { once: true, passive: true })); };
   document.readyState === 'complete' ? hazir() : addEventListener('load', hazir);
 }
 

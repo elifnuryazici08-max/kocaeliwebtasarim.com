@@ -100,7 +100,7 @@ const SSS = [
 ];
 yaz({ u: '/', baslik: 'Kocaeli Web Tasarım | 10.000 TL’den, 5 İş Gününde Yayında', desc: 'Kocaeli web tasarım: fiyatı açık, süresi belli. 10 sayfaya kadar kurumsal site 10.000 TL + KDV, 5 iş günü. Fiyatınızı hesaplayın, sitenizin taslağını görün.',
   ld: [hizmetLd('Kocaeli web tasarım', '/', true), sssLd(SSS)],
-  govde: `<section class="mavi giris"><canvas class="halka" aria-hidden="true"></canvas><div class="w"><h1>Kocaeli web tasarım, 5 iş gününde yayında</h1>
+  govde: `<section class="mavi giris duran"><canvas class="halka" aria-hidden="true"></canvas><div class="w"><h1>Kocaeli web tasarım, 5 iş gününde yayında</h1>
 <div class="altta"><p>Firmanıza özel tasarlanır, telefonda da bilgisayarda da hızlı açılır. Kurumsal siteler ${tl(F.taban)} + KDV’den başlar.</p><div class="sira"><a class="btn" href="#canli">Sitenizi şimdi görün</a><a class="btn ikinci" href="${wa(WAT)}">WhatsApp’tan yazın</a></div></div></div><p class="not">Konsept tasarımlar. Çevirmek için sürükleyin.</p></section>
 <section class="koyu canli" id="canli"><div class="w"><div class="ust2"><h2>Adınızı yazın, siteniz açılsın</h2><div><label for="firma">Firmanızın adı</label><input id="firma" autocomplete="off" maxlength="24" placeholder="${SEKTOR[ilk].ornek}"></div></div>
 <fieldset class="sekt" id="sektor"><legend>Ne iş yapıyorsunuz?</legend>${Object.entries(SEKTOR).map(([k, v]) => `<label><input type="radio" name="sektor" value="${k}"${k === ilk ? ' checked' : ''}><span>${v.ad}</span></label>`).join('')}</fieldset></div>
