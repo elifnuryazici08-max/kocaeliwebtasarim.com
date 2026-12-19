@@ -26,7 +26,7 @@ const tas = $('#taslak');
 if (tas) {
   const ad = $('#firma'), sah = $('.sahne', tas), bos = $('.bosmu', tas);
   let z, no = 0;
-  const sek = () => $('input[name=sektor]:checked').value;
+  const sek = () => $('#sektor').value;
   const ciz = () => {
     const s = S[sek()], n = ad.value.trim() || s.ornek, d = (slug(n) || 'firmaniz') + '.com';
     ad.placeholder = s.ornek;
@@ -52,7 +52,7 @@ if (tas) {
     }, 700);
   };
   ad.addEventListener('input', () => sor(ciz()));
-  $$('input[name=sektor]').forEach(r => r.addEventListener('change', ciz));
+  $('#sektor').addEventListener('change', ciz);
   ciz();
 }
 
