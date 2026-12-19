@@ -1,0 +1,34 @@
+/* konsept siteler: bütün ölçüler kutunun enine göre, o yüzden her boyda aynı görünür */
+.kon{container-type:size;position:relative;overflow:hidden;background:var(--kr);color:#fff;font-family:MS,"Segoe UI",Arial,sans-serif}
+.kon>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;max-width:none}
+.kn{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:2.4cqw;padding:2.4cqw 3.4cqw;font-size:max(1.15cqw,11px);font-weight:500}
+.kn strong{margin-right:auto;font-size:1.75em;font-weight:700;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kn span{white-space:nowrap}
+.ky{position:absolute;left:3.4cqw;bottom:min(4cqw,7cqh);width:50cqw}
+.ky b{display:block;font-weight:700;font-size:6cqw;line-height:.95;letter-spacing:-.045em;text-wrap:balance}
+.ky small{display:block;font-size:max(1.35cqw,12px);line-height:1.4;margin:1.7cqw 0 2cqw;max-width:27em}
+.ky em{display:inline-block;font-style:normal;font-weight:650;font-size:max(1.25cqw,12px);padding:1.15em 1.7em;border-radius:.6em;background:#fff;color:#111}
+.k-restoran{color:#f4ecdc}
+.k-restoran strong,.k-restoran b{font-family:IS,Georgia,serif;font-weight:400;letter-spacing:-.025em}
+.k-restoran strong{font-size:2.5em}
+.k-restoran .ky b{font-size:10.2cqw;line-height:.84;width:5.6em}
+.k-restoran em{background:#f4ecdc;color:#0b1c19;border-radius:9em}
+.k-uretim .ky b{font-family:AN,Impact,sans-serif;font-weight:400;padding-bottom:.06em;text-transform:uppercase;font-size:14cqw;line-height:1.04;letter-spacing:-.015em}
+.k-uretim strong{font-family:AN,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0}
+.k-uretim em{background:#14100d;color:#fff;border-radius:0}
+.k-klinik{color:#17352b}
+.k-klinik .ky b{font-weight:400;font-size:6.6cqw;letter-spacing:-.055em;line-height:1}
+.k-klinik strong{font-weight:500}
+.k-klinik em{background:#17352b;color:#fff;border-radius:9em}
+.k-insaat .ky b,.k-insaat strong{font-family:ME,Arial,sans-serif;font-weight:700}
+.k-insaat .ky b{font-size:5.7cqw;line-height:1}
+.k-insaat em{background:#ffd9a0;color:#1b1206}
+.k-magaza .ky b{font-family:ME,Arial,sans-serif;font-size:8.1cqw;line-height:.9;letter-spacing:-.045em}
+.k-magaza em{background:#1a0510;color:#fff;border-radius:9em}
+@container (max-aspect-ratio:1/1){
+ .kn{padding:6cqw;font-size:3.4cqw}.kn span{display:none}.kn::after{content:"";width:7cqw;height:2.6cqw;border-block:.65cqw solid}
+ .kon>img{top:auto;height:58%;mask:linear-gradient(transparent,#000 34%);object-position:82% 50%}
+ .ky{left:6cqw;right:6cqw;width:auto;top:22cqw;bottom:auto}
+ .ky b{font-size:12.4cqw}.k-restoran .ky b{font-size:21cqw;width:auto}.k-uretim .ky b{font-size:22.5cqw;line-height:1.06}.k-klinik .ky b{font-size:12.4cqw}.k-insaat .ky b{font-size:11cqw}.k-magaza .ky b{font-size:14.4cqw}
+ .ky small{font-size:4cqw;margin:4.5cqw 0 5cqw}.ky em{font-size:3.9cqw}
+}

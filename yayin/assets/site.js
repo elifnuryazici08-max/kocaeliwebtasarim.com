@@ -1,11 +1,12 @@
 {
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
-const WA = '905527520841', F = {"taban":10000,"sayfaDahil":10,"ekSayfa":500,"ekDil":5000,"panel":10000,"kdv":0.2}, S = {"uretim":{"ad":"Üretim","ornek":"Körfez Makina","bas":"Çizimden sevkiyata, ölçüsünde parça.","alt":"CNC işleme, kaynaklı imalat ve seri üretim için teklif isteyin.","btn":"Çizim gönderin","nav":["Ürünler","Makine parkı","Kalite"],"renk":["#12324a","#fff","#c2410c"],"svg":"<svg viewBox=\"0 0 800 420\" preserveAspectRatio=\"xMaxYMid slice\" aria-hidden=\"true\"><defs><linearGradient id=\"a1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#1d4b68\"/><stop offset=\"1\" stop-color=\"#e9a06a\"/></linearGradient></defs><rect width=\"800\" height=\"420\" fill=\"url(#a1)\"/><circle cx=\"600\" cy=\"205\" r=\"58\" fill=\"#ffd9a3\"/><path d=\"M0 300q120-60 260-36t270-30 270 20v166H0z\" fill=\"#2b5a72\"/><path d=\"M640 350V92h34v258z\" fill=\"#173c52\"/><path d=\"M640 92h12v258h-12z\" fill=\"#f2b98a\"/><path d=\"M640 122h34v16h-34zM640 154h34v16h-34z\" fill=\"#f2642b\"/><path d=\"M430 350V232l70-46v46l70-46v46l70-46v46l70-46v164z\" fill=\"#0e2a3d\"/><path d=\"M500 186v46h-70zM570 186v46h-70zM640 186v46h-70zM710 186v46h-70z\" fill=\"#f4b27e\"/><path d=\"M454 262h40v30h-40zM514 262h40v30h-40zM574 262h40v30h-40zM634 262h40v30h-40z\" fill=\"#ffd9a3\"/><path d=\"M710 350v-96h90v96z\" fill=\"#123449\"/><path d=\"M724 280h60v70h-60z\" fill=\"#f2642b\"/><path d=\"M0 348h800v72H0z\" fill=\"#0a1f2e\"/></svg>"},"klinik":{"ad":"Klinik","ornek":"Sahil Diş","bas":"Randevunuzu iki dokunuşla alın.","alt":"Hekimleri tanıyın, boş saatleri görün, size uyan zamanı seçin.","btn":"Randevu al","nav":["Tedaviler","Hekimler","Ulaşım"],"renk":["#e8f3f4","#123f48","#0b7276"],"svg":"<svg viewBox=\"0 0 800 420\" preserveAspectRatio=\"xMaxYMid slice\" aria-hidden=\"true\"><defs><linearGradient id=\"b1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#cfe9ee\"/><stop offset=\"1\" stop-color=\"#f5fbfb\"/></linearGradient></defs><rect width=\"800\" height=\"420\" fill=\"#e8f3f4\"/><path d=\"M430 40h330v230H430z\" fill=\"url(#b1)\"/><path d=\"M430 210q70-44 150-20t180-24v104H430z\" fill=\"#8cc3c4\"/><path d=\"M590 40h8v230h-8zM420 270h350v12H420z\" fill=\"#fff\"/><path d=\"M0 340h800v80H0z\" fill=\"#c9dfe1\"/><path d=\"M500 318q4-30 34-30h94l66-96q12-16 28-6t6 28l-70 112q-8 14-28 14H520q-20 0-20-22z\" fill=\"#0f8a8f\"/><path d=\"M534 288h94l66-96q12-16 28-6l-74 108q-8 10-22 10H504q8-16 30-16z\" fill=\"#3fb0b1\"/><path d=\"M570 340h36v40h-36zM530 378h116v14H530z\" fill=\"#4d7f86\"/><path d=\"M470 60q60 10 74 70\" fill=\"none\" stroke=\"#4d7f86\" stroke-width=\"8\"/><path d=\"m520 124 48-10 10 30-50 12z\" fill=\"#fff\"/><path d=\"m524 150 54-12 24 60-40 10z\" fill=\"#fff5cf\" opacity=\".7\"/><path d=\"M748 340v-60q-34-10-36-52 34 2 40 34 2-44 34-56 8 50-26 76v58z\" fill=\"#2e7d5b\"/><path d=\"M728 336h52l-8 52h-36z\" fill=\"#fff\"/></svg>"},"magaza":{"ad":"E-ticaret","ornek":"Kartepe Doğal","bas":"Köyden çıktığı gibi, kapınıza kadar.","alt":"Kartla ödeyin, kargonuzu sipariş sayfasından takip edin.","btn":"Sepete ekle","nav":["Ürünler","Hediye kutuları","Kargo"],"renk":["#f7d9c8","#4a1d1f","#a32b27"],"svg":"<svg viewBox=\"0 0 800 420\" preserveAspectRatio=\"xMaxYMid slice\" aria-hidden=\"true\"><defs><linearGradient id=\"c1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#f2a33c\"/><stop offset=\"1\" stop-color=\"#c8641b\"/></linearGradient><linearGradient id=\"c2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#8a2b2a\"/><stop offset=\"1\" stop-color=\"#5e1a1e\"/></linearGradient></defs><rect width=\"800\" height=\"420\" fill=\"#f7d9c8\"/><circle cx=\"620\" cy=\"200\" r=\"170\" fill=\"#f0b89d\"/><path d=\"M0 330h800v90H0z\" fill=\"#e79c7c\"/><ellipse cx=\"620\" cy=\"352\" rx=\"180\" ry=\"14\" fill=\"#c97757\"/><path d=\"M470 190h110v148q0 14-14 14h-82q-14 0-14-14z\" fill=\"url(#c1)\"/><path d=\"M470 190h26v162h-12q-14 0-14-14z\" fill=\"#f9c46e\"/><path d=\"M462 160h126v34H462z\" fill=\"#4a1d1f\"/><path d=\"M482 236h86v70h-86z\" fill=\"#fff6ea\"/><path d=\"M496 252h58v8h-58zM496 270h40v6h-40z\" fill=\"#b3332e\"/><path d=\"M610 130h40v50q34 14 34 50v108q0 14-14 14h-80q-14 0-14-14V230q0-36 34-50z\" fill=\"url(#c2)\"/><path d=\"M604 120h52v22h-52z\" fill=\"#fff6ea\"/><path d=\"M576 250h108v60H576z\" fill=\"#f2a33c\"/><path d=\"M700 270h84v82h-84z\" fill=\"#b3332e\"/><path d=\"M700 270h84l-12-18h-60z\" fill=\"#d95a4c\"/><path d=\"M734 252h16v100h-16z\" fill=\"#fff6ea\"/></svg>"},"restoran":{"ad":"Restoran","ornek":"Kerpe Balık","bas":"Bu akşam masanız hazır.","alt":"Menüye bakın, kişi sayısını seçin, yerinizi ayırın.","btn":"Masa ayır","nav":["Menü","Mekân","Yol tarifi"],"renk":["#1c2438","#fff","#b9382a"],"svg":"<svg viewBox=\"0 0 800 420\" preserveAspectRatio=\"xMaxYMid slice\" aria-hidden=\"true\"><defs><linearGradient id=\"d1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#27325a\"/><stop offset=\"1\" stop-color=\"#e88a6a\"/></linearGradient></defs><rect width=\"800\" height=\"420\" fill=\"#1c2438\"/><path d=\"M400 30h380v240H400z\" fill=\"url(#d1)\"/><circle cx=\"640\" cy=\"206\" r=\"34\" fill=\"#ffd8a0\"/><path d=\"M400 206h380v64H400z\" fill=\"#31507a\"/><path d=\"M606 216h68v5h-68zM594 232h92v5h-92zM612 248h56v5h-56z\" fill=\"#ffd8a0\"/><path d=\"M586 30h8v240h-8zM390 270h400v12H390z\" fill=\"#0f1524\"/><path d=\"M480 0h4v70h-4zM700 0h4v50h-4z\" fill=\"#0f1524\"/><path d=\"M448 104q0-38 34-38t34 38zM668 84q0-38 34-38t34 38z\" fill=\"#e5533d\"/><circle cx=\"482\" cy=\"106\" r=\"11\" fill=\"#fff0c2\"/><circle cx=\"702\" cy=\"86\" r=\"11\" fill=\"#fff0c2\"/><path d=\"M430 340h370v80H430z\" fill=\"#f4efe6\"/><path d=\"M430 340h370v14H430z\" fill=\"#fff\"/><ellipse cx=\"590\" cy=\"344\" rx=\"104\" ry=\"17\" fill=\"#c9d6e2\"/><ellipse cx=\"590\" cy=\"339\" rx=\"92\" ry=\"13\" fill=\"#fff\"/><path d=\"M524 336q50-34 106-8l30-14-6 18 10 16-34-8q-60 18-106-4z\" fill=\"#8fa9bd\"/><circle cx=\"542\" cy=\"333\" r=\"3.500\" fill=\"#1c2438\"/><path d=\"M722 276h40q0 36-16 40v28h12v5h-32v-5h12v-28q-16-4-16-40z\" fill=\"#dfe9f2\" opacity=\".85\"/></svg>"},"insaat":{"ad":"İnşaat","ornek":"Yuvacık Yapı","bas":"Teslim tarihi sözleşmede yazan evler.","alt":"Kat planlarını inceleyin, şantiyenin son durumunu fotoğraflarla görün.","btn":"Daireleri gör","nav":["Projeler","Kat planları","Şantiye"],"renk":["#dfe9d8","#1f3a2c","#2f6b47"],"svg":"<svg viewBox=\"0 0 800 420\" preserveAspectRatio=\"xMaxYMid slice\" aria-hidden=\"true\"><defs><linearGradient id=\"e1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#f6edd2\"/><stop offset=\"1\" stop-color=\"#cfe2d2\"/></linearGradient></defs><rect width=\"800\" height=\"420\" fill=\"url(#e1)\"/><path d=\"M400 290 480 190l70 50 90-130 170 160v150H400z\" fill=\"#a9c9b0\"/><path d=\"M0 350q360-80 800-40v110H0z\" fill=\"#79a885\"/><path d=\"M460 360V150h120v210z\" fill=\"#fff\"/><path d=\"M460 150h30v210h-30z\" fill=\"#e7dcc0\"/><path d=\"M506 170h24v26h-24zM542 170h24v26h-24zM506 214h24v26h-24zM542 214h24v26h-24zM506 258h24v26h-24zM542 258h24v26h-24zM506 302h24v26h-24zM542 302h24v26h-24z\" fill=\"#2f6b47\"/><path d=\"M610 360V214h130v146z\" fill=\"#d9b98a\"/><path d=\"M610 214h130v12H610zM610 258h130v10H610zM610 302h130v10H610z\" fill=\"#b88c56\"/><path d=\"M610 214h12v146h-12zM668 214h12v146h-12zM728 214h12v146h-12z\" fill=\"#8f6a3d\"/><path d=\"M684 84h12v130h-12z\" fill=\"#e0a21b\"/><path d=\"M560 84h220v10H560zM684 62h12v22h-12z\" fill=\"#e0a21b\"/><path d=\"m690 62-110 24M690 62l84 24\" stroke=\"#1f3a2c\" stroke-width=\"3\"/><path d=\"M592 94h3v46h-3z\" fill=\"#1f3a2c\"/><path d=\"M576 140h36v18h-36z\" fill=\"#b88c56\"/><path d=\"M0 358h800v62H0z\" fill=\"#4f8060\"/></svg>"}};
+const WA = '905527520841', F = {"taban":10000,"sayfaDahil":10,"ekSayfa":500,"ekDil":5000,"panel":10000,"kdv":0.2}, S = {"restoran":{"ad":"Restoran","ornek":"Kerpe Balık","bas":"Bu akşam masanız hazır","alt":"Günün balığını görün, kişi sayısını seçin, yerinizi ayırın.","btn":"Masa ayırın","nav":["Menü","Mekân","Yol tarifi"],"renk":"#0b1c19"},"uretim":{"ad":"Üretim","ornek":"Körfez Makina","bas":"Ölçüsünde parça","alt":"CNC işleme ve seri imalat. Çiziminizi yükleyin, teklifinizi alın.","btn":"Çizim gönderin","nav":["Ürünler","Makine parkı","Kalite"],"renk":"#b84716"},"klinik":{"ad":"Klinik","ornek":"Sahil Diş","bas":"Randevunuz iki dokunuş uzakta","alt":"Hekimi seçin, boş saatleri görün, size uyanı ayırın.","btn":"Randevu alın","nav":["Tedaviler","Hekimler","Ulaşım"],"renk":"#c9d8cc"},"insaat":{"ad":"İnşaat","ornek":"Yuvacık Yapı","bas":"Gün ışığına göre çizilen evler","alt":"Kat planlarını inceleyin, şantiyenin son durumunu görün.","btn":"Daireleri görün","nav":["Projeler","Kat planları","Şantiye"],"renk":"#134587"},"magaza":{"ad":"E-ticaret","ornek":"Kartepe Doğal","bas":"Bal gibi alışveriş","alt":"Sepete ekleyin, kartla ödeyin, kargonuzu buradan izleyin.","btn":"Sepete ekleyin","nav":["Ürünler","Hediye","Kargo"],"renk":"#ea46b0"}};
 const wa = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
 const tl = n => n.toLocaleString('tr-TR') + ' TL';
 const HARF = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
 const slug = s => s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, c => HARF[c]).replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '').slice(0, 60);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const AZ = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const bag = (x, u) => { const a = el('a', '', x); a.href = u; return a; };
 
 // kayıt sunucuları (RDAP) ve DNS
@@ -19,51 +20,141 @@ const alan = v => v.trim().toLocaleLowerCase('tr').replace(/^https?:\/\//, '').r
 
 // menü
 const mac = $('.mac'), nav = $('#menu');
-mac?.addEventListener('click', () => mac.setAttribute('aria-expanded', nav.classList.toggle('acikmenu')));
+mac?.addEventListener('click', () => { const a = nav.classList.toggle('acikmenu'); mac.setAttribute('aria-expanded', a); document.body.style.overflow = a ? 'hidden' : ''; });
 
-// canlı taslak
+// canlı taslak: ad ve sektör değişince bütün ekran o firmanın sitesine dönüşür
 const tas = $('#taslak');
+let sektorSec = () => {};
 if (tas) {
-  const ad = $('#firma'), sah = $('.sahne', tas), bos = $('.bosmu', tas);
+  const ad = $('#firma'), bos = $('.bosmu'), R = $$('#sektor input');
   let z, no = 0;
-  const sek = () => $('#sektor').value;
-  const ciz = () => {
-    const s = S[sek()], n = ad.value.trim() || s.ornek, d = (slug(n) || 'firmaniz') + '.com';
+  const sek = () => R.find(r => r.checked).value;
+  const yol = $('img', tas).getAttribute('src').replace(/foto-.*/, 'foto-');
+  const adYaz = () => {
+    const s = S[sek()], n = ad.value.trim() || s.ornek;
     ad.placeholder = s.ornek;
-    ['--s0', '--s1', '--s2'].forEach((k, i) => sah.style.setProperty(k, s.renk[i]));
-    $('svg', sah).outerHTML = s.svg;
-    $('.adres b', tas).textContent = d;
-    $('.in strong', sah).textContent = n;
-    $$('.in span', sah).forEach((e, i) => e.textContent = s.nav[i]);
-    $('.yazi b', sah).textContent = s.bas; $('.yazi small', sah).textContent = s.alt; $('.yazi em', sah).textContent = s.btn;
+    $$('.kn strong', tas).forEach(e => e.textContent = n);
     $('#taslak-wa').href = wa(`Merhaba, sitenizde ${ad.value.trim() ? n + ' için ' : ''}${s.ad.toLocaleLowerCase('tr')} taslağına baktım. Web sitesi yaptırmak istiyorum, bilgi alabilir miyim?`);
-    return d;
+    return (slug(n) || 'firmaniz') + '.com';
   };
+  const kur = k => {
+    const s = S[k], d = el('div', 'kon k-' + k), i = new Image(), n = el('div', 'kn'), y = el('div', 'ky');
+    d.style.setProperty('--kr', s.renk); i.src = yol + k + '.jpg'; i.alt = '';
+    n.append(el('strong'), ...s.nav.map(x => el('span', '', x)));
+    y.append(el('b', '', s.bas), el('small', '', s.alt), el('em', '', s.btn));
+    d.append(i, n, y); return [d, i];
+  };
+  const degis = async r => {
+    const b = ++no, [d, i] = kur(r.value), e = r.parentNode.getBoundingClientRect(), t = tas.getBoundingClientRect();
+    await Promise.race([i.decode().catch(() => {}), new Promise(f => setTimeout(f, 1500))]);
+    if (b !== no) return;
+    d.style.setProperty('--x', e.left + e.width / 2 - t.left + 'px'); d.style.setProperty('--y', '0px');
+    d.classList.add('gelen'); tas.append(d); adYaz();
+    const bit = () => { while (tas.firstChild !== d && d.isConnected) tas.firstChild.remove(); };
+    AZ ? bit() : d.addEventListener('animationend', bit, { once: true });
+  };
+  let sn = 0;
   const sor = d => {
-    clearTimeout(z); const b = ++no;
-    if (slug(ad.value).length < 3) { bos.textContent = 'Firma adınızı yazın, .com adresinin boşta olup olmadığına da bakalım.'; return; }
+    clearTimeout(z); const b = ++sn;
+    if (slug(ad.value).length < 3) { bos.textContent = 'Adınızı yazınca .com adresinin boşta olup olmadığına da bakarız.'; return; }
     z = setTimeout(async () => {
       bos.textContent = d + ' sorgulanıyor…';
       let m, bosta = false;
       try { bosta = await durum(d) === 'bos'; m = bosta ? ' şu an boşta. ' : ' kayıtlı. '; } catch { m = ' şu an sorgulanamadı. '; }
-      if (b !== no) return;
+      if (b !== sn) return;
       bos.textContent = '';
       bos.append(el('strong', '', d), m, bag(bosta ? 'Bu adı ayırın' : 'Boştaki adları görün', bosta ? atak(d) : '/domain-sorgulama.asp?s=' + encodeURIComponent(d.slice(0, -4))));
     }, 700);
   };
-  ad.addEventListener('input', () => sor(ciz()));
-  $('#sektor').addEventListener('change', ciz);
-  ciz();
+  ad.addEventListener('input', () => sor(adYaz()));
+  R.forEach(r => { r.addEventListener('change', () => degis(r)); r.parentNode.addEventListener('pointerenter', () => { new Image().src = yol + r.value + '.jpg'; }, { once: true }); });
+  sektorSec = k => { const r = R.find(r => r.value === k); if (!r.checked) { r.checked = true; degis(r); } $('#canli').scrollIntoView(); };
+  adYaz();
+}
+
+// 3B halka: konsept siteler bir silindirin yüzeyinde döner (kütüphanesiz WebGL)
+const tuval = $('.halka');
+const halka = async () => {
+  const g = tuval.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true });
+  if (!g) return tuval.parentNode.classList.add('duran'); // ekran kartı yok: hazır görüntü
+  // cihaz yavaşsa halka durur, tek kare çizilir; sürüklenince yine döner
+  let yavas = AZ, agir = 0;
+  const V = `#version 300 es
+in vec2 p;uniform float a,w,R,hiz,ac,en;uniform vec2 egim;uniform vec3 kam;out vec2 uv;out float on;
+void main(){uv=vec2(p.x,1.-p.y);float t=a+(p.x-.5)*w/R;float r=R*mix(.2,1.,ac);vec3 q=vec3(sin(t)*r,(p.y-.5)*1.+hiz*.22*sin(t*2.)+(1.-ac)*-2.5,cos(t)*r);on=cos(t);
+float c=cos(egim.x),s=sin(egim.x);q.yz=mat2(c,s,-s,c)*q.yz;c=cos(egim.y);s=sin(egim.y);q.xy=mat2(c,s,-s,c)*q.xy;q.y+=kam.y;float z=kam.x-q.z;gl_Position=vec4(q.x*kam.z/en,q.y*kam.z,z*.98-.1,z);}`;
+  const F = `#version 300 es
+precision highp float;in vec2 uv;in float on;uniform sampler2D d;uniform float w;out vec4 o;
+void main(){vec2 k=vec2(w,1.),q=abs((uv-.5)*k)-k*.5+.045;float m=length(max(q,0.))+min(max(q.x,q.y),0.)-.045,e=fwidth(m),A=1.-smoothstep(-e,e,m);vec2 u=uv;if(!gl_FrontFacing)u.x=1.-u.x;vec3 c=texture(d,u).rgb;
+float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.12,.12,.82),ark*.78);o=vec4(c*A,A);}`;
+  const pr = g.createProgram();
+  [[g.VERTEX_SHADER, V], [g.FRAGMENT_SHADER, F]].forEach(([t, s]) => { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); g.attachShader(pr, h); });
+  g.bindAttribLocation(pr, 0, 'p'); g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) return; g.useProgram(pr);
+  const U = n => g.getUniformLocation(pr, n), u = Object.fromEntries(['a', 'w', 'R', 'hiz', 'ac', 'en', 'egim', 'kam'].map(n => [n, U(n)]));
+  const N = 24, v = []; for (let i = 0; i <= N; i++) v.push(i / N, 1, i / N, 0);
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array(v), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
+  g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+  const kok = $('link[rel=icon]').getAttribute('href').replace('favicon.svg', ''), K = Object.keys(S);
+  const doku = async (f) => { const i = await createImageBitmap(await (await fetch(kok + f)).blob(), innerWidth < 800 ? { resizeWidth: f.endsWith('-m.jpg') ? 300 : 800, resizeQuality: 'high' } : {}); await new Promise(b => setTimeout(b, 30)); const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, i); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); const an = g.getExtension('EXT_texture_filter_anisotropic'); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; };
+  // geniş ve telefon görünümleri dönüşümlü dizilir
+  const kart = []; for (let i = 0; i < 5; i++) kart.push([K[i], 1.6, 'kon-' + K[i] + '.jpg'], [K[(i + 2) % 5], .4875, 'kon-' + K[(i + 2) % 5] + '-m.jpg']);
+  let D; try { D = []; for (const k of kart) D.push(await doku(k[2])); } catch { return; }
+  const ara = .17, top = kart.reduce((s, k) => s + k[1] + ara, 0), R = top / (2 * Math.PI);
+  let x = 0; const aci = kart.map(k => { const m = x + k[1] / 2; x += k[1] + ara; return m / R; });
+  let en, yuk, don = -aci[0] + .32, hiz = 0, tut = null, gor = true, t0 = 0, son = 0, oy = scrollY, fx = 0, fy = 0, cx = 0, cy = 0, mob, boy;
+  const olc = () => { const b = tuval.getBoundingClientRect(), r = Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 1.75); en = b.width; yuk = b.height; mob = en < 700; tuval.width = en * r; tuval.height = yuk * r; g.viewport(0, 0, tuval.width, tuval.height);
+    // öndeki kartın boyu: başlığın altında kalan yere göre
+    const ust = $('.altta').getBoundingClientRect().bottom - b.top, bosluk = yuk - ust; boy = Math.max(mob ? 190 : 230, Math.min(bosluk * .86, en * (mob ? .56 : .3))); tuval.oy = 1 - 2 * (ust + bosluk * (mob ? .6 : .62)) / yuk; };
+  const ciz = t => {
+    const dt = Math.min(50, t - son) / 1000; son = t; if (!t0) t0 = t;
+    if (dt > .045) { if (++agir > 25) yavas = true; } else agir = Math.max(0, agir - 1);
+    const ac = yavas ? 1 : 1 - (1 - Math.min(1, (t - t0) / 1600)) ** 4;
+    if (!tut && !yavas) { hiz += (.11 - hiz) * Math.min(1, dt * 1.6); don += hiz * dt; }
+    cx += (fx - cx) * .06; cy += (fy - cy) * .06;
+    // uz: kamera uzaklığı, f: odak; öndeki kart tam "boy" piksel olur
+    const uz = R + (mob ? 5.5 : 4.2), f = 2 * boy / yuk * (uz - R);
+    const ex = (mob ? .13 : .12) + cy * .035, ez = (mob ? -.1 : -.075) + cx * .02;
+    g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
+    g.uniform1f(u.R, R); g.uniform1f(u.ac, ac); g.uniform1f(u.en, en / yuk); g.uniform2f(u.egim, ex, ez);
+    const oney = -Math.sin(ex) * R; // öndeki kartın eğimden gelen kayması
+    g.uniform3f(u.kam, uz, tuval.oy * (uz - R) / f - oney, f); g.uniform1f(u.hiz, Math.max(-1, Math.min(1, (hiz - .11) * .5)));
+    kart.map((k, i) => [Math.cos(aci[i] + don), i]).sort((a, b) => a[0] - b[0]).forEach(([, i]) => { g.bindTexture(g.TEXTURE_2D, D[i]); g.uniform1f(u.w, kart[i][1]); g.uniform1f(u.a, aci[i] + don); g.drawArrays(g.TRIANGLE_STRIP, 0, (N + 1) * 2); });
+  };
+  let is = 0; const dongu = t => { ciz(t); is = gor && !document.hidden && !yavas ? requestAnimationFrame(dongu) : 0; };
+  const basla = () => { if (!is) { son = performance.now(); is = requestAnimationFrame(dongu); } };
+  olc(); new ResizeObserver(() => { olc(); basla(); }).observe(tuval);
+  new IntersectionObserver(([e]) => { gor = e.isIntersecting; if (gor) basla(); }).observe(tuval);
+  document.addEventListener('visibilitychange', basla);
+  addEventListener('scroll', () => { if (!yavas) hiz += Math.max(-.4, Math.min(.4, (scrollY - oy) * .004)); oy = scrollY; }, { passive: true });
+  addEventListener('pointermove', e => { fx = e.clientX / innerWidth * 2 - 1; fy = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  tuval.addEventListener('pointerdown', e => { tut = { x: e.clientX, b: e.clientX, t: e.timeStamp }; hiz = 0; tuval.setPointerCapture(e.pointerId); });
+  tuval.addEventListener('pointermove', e => { if (!tut) return; const d = (e.clientX - tut.x) / boy / R, s = Math.max(8, e.timeStamp - tut.t) / 1000; don += d; hiz = hiz * .6 + d / s * .4; tut.x = e.clientX; tut.t = e.timeStamp; if (yavas) basla(); });
+  const birak = e => { if (!tut) return; const tik = e.type === 'pointerup' && Math.abs(e.clientX - tut.b) < 6; tut = null; hiz = Math.max(-3, Math.min(3, hiz));
+    if (tik) { const b = tuval.getBoundingClientRect(), a = (e.clientX - b.left - en / 2) / boy / R; let en1 = 9, s; aci.forEach((q, i) => { const f = Math.abs(Math.atan2(Math.sin(q + don - a), Math.cos(q + don - a))); if (f < en1) { en1 = f; s = kart[i][0]; } }); hiz = 0; sektorSec(s); } };
+  tuval.addEventListener('pointerup', birak); tuval.addEventListener('pointercancel', birak);
+  tuval.classList.add('hazir'); tuval.parentNode.classList.remove('duran');
+};
+if (tuval) {
+  // telefonda önce hazır görüntü; halka ilk dokunuşta ya da kaydırmada canlanır
+  const b = () => { if (b.o) return; b.o = 1; (window.requestIdleCallback || setTimeout)(halka); };
+  const hazir = () => { if (innerWidth >= 800) return b(); tuval.parentNode.classList.add('duran'); ['pointerdown', 'scroll'].forEach(o => addEventListener(o, b, { once: true, passive: true })); };
+  document.readyState === 'complete' ? hazir() : addEventListener('load', hazir);
 }
 
 // fiyat hesaplayıcı
+// rakam eskisinden yenisine sayarak gider
+const don = (e, son) => {
+  const ilk = e.v ?? son, t0 = performance.now(); e.v = son; cancelAnimationFrame(e.z);
+  const k = t => { const o = AZ ? 1 : Math.min(1, (t - t0) / 420), y = 1 - (1 - o) ** 3; e.textContent = Math.round((ilk + (son - ilk) * y) / (o < 1 ? 100 : 1)) * (o < 1 ? 100 : 1) + ''; e.textContent = (+e.textContent).toLocaleString('tr-TR'); if (o < 1) e.z = requestAnimationFrame(k); };
+  k(t0);
+};
 $$('.hesap').forEach(h => {
   const say = () => {
     const p = +$('[name=sayfa]', h).value, d = +$('[name=dil]:checked', h).value, y = $('[name=panel]', h).checked;
     const t = F.taban + Math.max(0, p - F.sayfaDahil) * F.ekSayfa + (d - 1) * F.ekDil + (y ? F.panel : 0);
     $('.sayi', h).textContent = p;
-    $('output', h).textContent = tl(t);
-    $('.kdvli', h).textContent = `KDV dahil ${tl(Math.round(t * (1 + F.kdv)))}`;
+    don($('output span', h), t);
+    $('.kdvli', h).textContent = `+ KDV. KDV dahil ${tl(Math.round(t * (1 + F.kdv)))}`;
     $('a.btn', h).href = wa(`Merhaba, sitenizdeki hesaplayıcıda ${p} sayfa, ${d} dil${y ? ', yönetim paneli dahil' : ''} için ${tl(t)} + KDV çıktı. Görüşmek istiyorum.`);
   };
   h.addEventListener('input', say); say();
