@@ -88,7 +88,7 @@ float c=cos(egim.x),s=sin(egim.x);q.yz=mat2(c,s,-s,c)*q.yz;c=cos(egim.y);s=sin(e
   const F = `#version 300 es
 precision highp float;in vec2 uv;in float on;uniform sampler2D d;uniform float w;out vec4 o;
 void main(){vec2 k=vec2(w,1.),q=abs((uv-.5)*k)-k*.5+.045;float m=length(max(q,0.))+min(max(q.x,q.y),0.)-.045,e=fwidth(m),A=1.-smoothstep(-e,e,m);vec2 u=uv;if(!gl_FrontFacing)u.x=1.-u.x;vec3 c=texture(d,u).rgb;
-float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.12,.12,.82),ark*.78);o=vec4(c*A,A);}`;
+float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.749,.91,1.),ark*.88);o=vec4(c*A,A);}`;
   const pr = g.createProgram();
   [[g.VERTEX_SHADER, V], [g.FRAGMENT_SHADER, F]].forEach(([t, s]) => { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); g.attachShader(pr, h); });
   g.bindAttribLocation(pr, 0, 'p'); g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) return; g.useProgram(pr);
@@ -104,7 +104,7 @@ float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.12,.12,.82),ark*.78);o=vec4(c*
   let D; try { D = []; for (const k of kart) D.push(await doku(k[2])); } catch { return; }
   const ara = .17, top = kart.reduce((s, k) => s + k[1] + ara, 0), R = top / (2 * Math.PI);
   let x = 0; const aci = kart.map(k => { const m = x + k[1] / 2; x += k[1] + ara; return m / R; });
-  let en, yuk, don = -aci[0] + .32, hiz = 0, tut = null, gor = true, t0 = 0, son = 0, oy = scrollY, fx = 0, fy = 0, cx = 0, cy = 0, mob, boy;
+  let en, yuk, don = -aci[6] + .32, hiz = 0, tut = null, gor = true, t0 = 0, son = 0, oy = scrollY, fx = 0, fy = 0, cx = 0, cy = 0, mob, boy;
   const olc = () => { const b = tuval.getBoundingClientRect(), r = Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 1.75); en = b.width; yuk = b.height; mob = en < 700; tuval.width = en * r; tuval.height = yuk * r; g.viewport(0, 0, tuval.width, tuval.height);
     // öndeki kartın boyu: başlığın altında kalan yere göre
     const ust = $('.altta').getBoundingClientRect().bottom - b.top, bosluk = yuk - ust; boy = Math.min(en * (mob ? .56 : .3), Math.max(mob ? 190 : en * .215, bosluk * .86)); tuval.oy = 1 - 2 * (ust + bosluk * (mob ? .6 : .62)) / yuk; };
