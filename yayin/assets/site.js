@@ -86,13 +86,13 @@ in vec2 p;uniform float a,w,R,hiz,ac,en;uniform vec2 egim;uniform vec3 kam;out v
 void main(){uv=vec2(p.x,1.-p.y);float t=a+(p.x-.5)*w/R;float r=R*mix(.2,1.,ac);vec3 q=vec3(sin(t)*r,(p.y-.5)*1.+hiz*.22*sin(t*2.)+(1.-ac)*-2.5,cos(t)*r);on=cos(t);
 float c=cos(egim.x),s=sin(egim.x);q.yz=mat2(c,s,-s,c)*q.yz;c=cos(egim.y);s=sin(egim.y);q.xy=mat2(c,s,-s,c)*q.xy;q.y+=kam.y;float z=kam.x-q.z;gl_Position=vec4(q.x*kam.z/en,q.y*kam.z,z*.98-.1,z);}`;
   const F = `#version 300 es
-precision highp float;in vec2 uv;in float on;uniform sampler2D d;uniform float w;out vec4 o;
+precision highp float;in vec2 uv;in float on;uniform sampler2D d;uniform float w;uniform vec3 zem;out vec4 o;
 void main(){vec2 k=vec2(w,1.),q=abs((uv-.5)*k)-k*.5+.045;float m=length(max(q,0.))+min(max(q.x,q.y),0.)-.045,e=fwidth(m),A=1.-smoothstep(-e,e,m);vec2 u=uv;if(!gl_FrontFacing)u.x=1.-u.x;vec3 c=texture(d,u).rgb;
-float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.749,.91,1.),ark*.88);o=vec4(c*A,A);}`;
+float ark=1.-smoothstep(-.6,.75,on);c=mix(c,zem,ark*.88);o=vec4(c*A,A);}`;
   const pr = g.createProgram();
   [[g.VERTEX_SHADER, V], [g.FRAGMENT_SHADER, F]].forEach(([t, s]) => { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); g.attachShader(pr, h); });
   g.bindAttribLocation(pr, 0, 'p'); g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) return; g.useProgram(pr);
-  const U = n => g.getUniformLocation(pr, n), u = Object.fromEntries(['a', 'w', 'R', 'hiz', 'ac', 'en', 'egim', 'kam'].map(n => [n, U(n)]));
+  const U = n => g.getUniformLocation(pr, n), u = Object.fromEntries(['a', 'w', 'R', 'hiz', 'ac', 'en', 'egim', 'kam', 'zem'].map(n => [n, U(n)]));
   const N = 24, v = []; for (let i = 0; i <= N; i++) v.push(i / N, 1, i / N, 0);
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array(v), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
   g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
@@ -105,7 +105,8 @@ float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.749,.91,1.),ark*.88);o=vec4(c*
   const ara = .17, top = kart.reduce((s, k) => s + k[1] + ara, 0), R = top / (2 * Math.PI);
   let x = 0; const aci = kart.map(k => { const m = x + k[1] / 2; x += k[1] + ara; return m / R; });
   let en, yuk, don = -aci[6] + .32, hiz = 0, tut = null, gor = true, t0 = 0, son = 0, oy = scrollY, fx = 0, fy = 0, cx = 0, cy = 0, mob, boy;
-  const olc = () => { const b = tuval.getBoundingClientRect(), r = Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 1.75); en = b.width; yuk = b.height; mob = en < 700; tuval.width = en * r; tuval.height = yuk * r; g.viewport(0, 0, tuval.width, tuval.height);
+  const olc = () => { const c = getComputedStyle(document.documentElement).getPropertyValue('--gok').trim(); g.uniform3fv(u.zem, [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255)); // arkadaki kartlar zemin rengine karışır
+     const b = tuval.getBoundingClientRect(), r = Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 1.75); en = b.width; yuk = b.height; mob = en < 700; tuval.width = en * r; tuval.height = yuk * r; g.viewport(0, 0, tuval.width, tuval.height);
     // öndeki kartın boyu: başlığın altında kalan yere göre
     const ust = $('.altta').getBoundingClientRect().bottom - b.top, bosluk = yuk - ust; boy = Math.min(en * (mob ? .56 : .3), Math.max(mob ? 190 : en * .215, bosluk * .86)); tuval.oy = 1 - 2 * (ust + bosluk * (mob ? .6 : .62)) / yuk; };
   const ciz = t => {
@@ -125,7 +126,8 @@ float ark=1.-smoothstep(-.6,.75,on);c=mix(c,vec3(.749,.91,1.),ark*.88);o=vec4(c*
   };
   let is = 0; const dongu = t => { ciz(t); is = gor && !document.hidden && !yavas ? requestAnimationFrame(dongu) : 0; };
   const basla = () => { if (!is) { son = performance.now(); is = requestAnimationFrame(dongu); } };
-  olc(); new ResizeObserver(() => { olc(); basla(); }).observe(tuval);
+  const yenile = () => { olc(); basla(); };
+  olc(); new ResizeObserver(yenile).observe(tuval); addEventListener('renk', yenile);
   new IntersectionObserver(([e]) => { gor = e.isIntersecting; if (gor) basla(); }).observe(tuval);
   document.addEventListener('visibilitychange', basla);
   addEventListener('scroll', () => { if (!yavas) hiz += Math.max(-.4, Math.min(.4, (scrollY - oy) * .004)); oy = scrollY; }, { passive: true });
