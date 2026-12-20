@@ -105,7 +105,7 @@ float ark=1.-smoothstep(-.6,.75,on);c=mix(c,zem,ark*.88);o=vec4(c*A,A);}`;
   const ara = .17, top = kart.reduce((s, k) => s + k[1] + ara, 0), R = top / (2 * Math.PI);
   let x = 0; const aci = kart.map(k => { const m = x + k[1] / 2; x += k[1] + ara; return m / R; });
   let en, yuk, don = -aci[6] + .32, hiz = 0, tut = null, gor = true, t0 = 0, son = 0, oy = scrollY, fx = 0, fy = 0, cx = 0, cy = 0, mob, boy;
-  const olc = () => { const c = getComputedStyle(document.documentElement).getPropertyValue('--gok').trim(); g.uniform3fv(u.zem, [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255)); // arkadaki kartlar zemin rengine karışır
+  const olc = () => { const c = getComputedStyle(document.documentElement).getPropertyValue('--zemin').trim().replace(/^#(.)(.)(.)$/, '#$1$1$2$2$3$3'); g.uniform3fv(u.zem, [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255)); // arkadaki kartlar zemin rengine karışır
      const b = tuval.getBoundingClientRect(), r = Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 1.75); en = b.width; yuk = b.height; mob = en < 700; tuval.width = en * r; tuval.height = yuk * r; g.viewport(0, 0, tuval.width, tuval.height);
     // öndeki kartın boyu: başlığın altında kalan yere göre
     const ust = $('.altta').getBoundingClientRect().bottom - b.top, bosluk = yuk - ust; boy = Math.min(en * (mob ? .56 : .3), Math.max(mob ? 190 : en * .215, bosluk * .86)); tuval.oy = 1 - 2 * (ust + bosluk * (mob ? .6 : .62)) / yuk; };
@@ -126,8 +126,7 @@ float ark=1.-smoothstep(-.6,.75,on);c=mix(c,zem,ark*.88);o=vec4(c*A,A);}`;
   };
   let is = 0; const dongu = t => { ciz(t); is = gor && !document.hidden && !yavas ? requestAnimationFrame(dongu) : 0; };
   const basla = () => { if (!is) { son = performance.now(); is = requestAnimationFrame(dongu); } };
-  const yenile = () => { olc(); basla(); };
-  olc(); new ResizeObserver(yenile).observe(tuval); addEventListener('renk', yenile);
+  olc(); new ResizeObserver(() => { olc(); basla(); }).observe(tuval);
   new IntersectionObserver(([e]) => { gor = e.isIntersecting; if (gor) basla(); }).observe(tuval);
   document.addEventListener('visibilitychange', basla);
   addEventListener('scroll', () => { if (!yavas) hiz += Math.max(-.4, Math.min(.4, (scrollY - oy) * .004)); oy = scrollY; }, { passive: true });

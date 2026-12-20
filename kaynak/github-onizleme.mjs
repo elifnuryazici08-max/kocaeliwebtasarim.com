@@ -1,11 +1,10 @@
 // GitHub Pages önizlemesi: node github-onizleme.mjs  ->  ../docs
 // GitHub .asp çalıştırmaz; sayfalar .html'e, adresler göreli bağlantıya çevrilir.
 // Önizleme arama motorlarına kapalıdır (noindex), asıl sitenin kopyası olarak dizine girmesin.
-import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { renkEkle } from './renk-onizleme.mjs';
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const K = path.dirname(fileURLToPath(import.meta.url)), Y = path.join(K, '../yayin'), D = path.join(K, '../docs');
 fs.rmSync(D, { recursive: true, force: true });
 fs.cpSync(path.join(Y, 'assets'), path.join(D, 'assets'), { recursive: true });
-fs.cpSync(path.join(K, 'renk'), path.join(D, 'assets'), { recursive: true });
 let n = 0;
 for (const f of fs.readdirSync(Y).filter(f => f.endsWith('.asp'))) {
   let t = fs.readFileSync(path.join(Y, f), 'utf8');
@@ -16,7 +15,7 @@ for (const f of fs.readdirSync(Y).filter(f => f.endsWith('.asp'))) {
     .replace(/(href|src|action)="\/"/g, '$1="./"')
     .replace(/(href|src|action)="\/(?!\/)([^"]*)"/g, (_, a, u) => `${a}="${u.replace(/\.asp\b/, '.html')}"`)
     .replaceAll('url(/assets/', 'url(assets/');
-  fs.writeFileSync(path.join(D, f.replace('.asp', '.html')), renkEkle(t)); n++;
+  fs.writeFileSync(path.join(D, f.replace('.asp', '.html')), t); n++;
 }
 const js = path.join(D, 'assets/site.js');
 fs.writeFileSync(js, fs.readFileSync(js, 'utf8').replace(/'\/(domain|whois)-sorgulama\.asp/g, "'$1-sorgulama.html"));
