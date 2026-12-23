@@ -158,7 +158,7 @@ $$('.hesap').forEach(h => {
     const t = F.taban + Math.max(0, p - F.sayfaDahil) * F.ekSayfa + (d - 1) * F.ekDil + (y ? F.panel : 0);
     $('.sayi', h).textContent = p;
     don($('output span', h), t);
-    $('.kdvli', h).textContent = `+ KDV. KDV dahil ${tl(Math.round(t * (1 + F.kdv)))}`;
+    $('.kdvli', h).textContent = `+ KDV (toplam ${tl(Math.round(t * (1 + F.kdv)))})`;
     $('a.btn', h).href = wa(`Merhaba, sitenizdeki hesaplayıcıda ${p} sayfa, ${d} dil${y ? ', yönetim paneli dahil' : ''} için ${tl(t)} + KDV çıktı. Görüşmek istiyorum.`);
   };
   h.addEventListener('input', say); say();

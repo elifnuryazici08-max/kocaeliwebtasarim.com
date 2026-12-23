@@ -53,11 +53,19 @@ li{margin-bottom:.4em}
 .ust nav{margin-left:auto}
 .ust nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .ust nav li{margin:0}
-.ust nav a{display:block;padding:10px 13px;color:var(--ink);text-decoration:none;font-weight:550;font-size:16px;border-radius:10px;transition:background .2s}
+.ust nav a{display:block;white-space:nowrap;padding:10px 13px;color:var(--ink);text-decoration:none;font-weight:550;font-size:16px;border-radius:10px;transition:background .2s}
 .ust nav a:hover,.ust nav [aria-current]{background:var(--kart)}
 .ust .btn{min-height:46px;padding:10px 18px;white-space:nowrap;border-radius:12px}
 .mac{display:none}
-@media(max-width:1180px){
+.atak{display:flex;flex:none;align-items:center;gap:8px;padding:6px 0 6px 18px;border-left:1px solid var(--cizgi);color:var(--soluk);font-size:14px;text-decoration:none;white-space:nowrap}
+.atak img{height:30px;width:auto}
+.atak:hover span{color:var(--ink)}
+.atak.menude{display:none}
+.atak.rozet{display:inline-flex;margin-top:clamp(16px,2vw,28px);padding:8px 16px;border:1px solid var(--cizgi);border-radius:99px;background:var(--zemin);font-size:15px}
+.atak.rozet img{height:26px}
+@media(max-width:1640px){.ust .w>.atak span{display:none}}
+@media(min-width:1280px) and (max-width:1480px){.logo svg{height:21px}.ust .w{gap:16px}.ust nav a{padding-inline:10px}}
+@media(max-width:1279px){
  .mac{display:grid;flex:none;place-items:center;margin-left:auto;width:48px;height:48px;background:none;border:0;cursor:pointer;color:var(--ink)}
  .ust .w{min-height:66px}
  .ust nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--zemin);height:calc(100dvh - 66px);padding:20px max(18px,3.4vw)}
@@ -65,6 +73,8 @@ li{margin-bottom:.4em}
  .ust nav a{padding:11px 0;font:700 clamp(30px,8vw,54px)/1.1 var(--bas);letter-spacing:-.03em;border-radius:0}.ust nav a:hover,.ust nav [aria-current]{background:none}.ust .w>.btn{display:none}
 }
 @media(max-width:400px){.logo svg{height:19px}}
+@media(max-width:1279px){.ust nav .atak.menude{display:inline-flex;margin-top:28px;padding:0;border:0;font:400 17px/1.2 MS,"Segoe UI",Arial,sans-serif;letter-spacing:0}}
+@media(max-width:640px){.ust .w>.atak{display:none}}
 
 /* giriş */
 .giris{position:relative;min-height:max(100svh - 76px,min(53vw,820px));display:flex;flex-direction:column;overflow:clip}

@@ -25,7 +25,7 @@ const sssLd = l => ({ '@type': 'FAQPage', mainEntity: l.map(([q, a]) => ({ '@typ
 const hizmetLd = (ad, u, fiyat) => ({ '@type': 'Service', name: ad, serviceType: 'Web tasarım', url: A.url + u, provider: { '@id': A.url + '/#isletme' }, areaServed: { '@type': 'AdministrativeArea', name: 'Kocaeli' }, ...(fiyat ? { offers: { '@type': 'Offer', priceCurrency: 'TRY', price: F.taban, priceSpecification: { '@type': 'PriceSpecification', price: F.taban, priceCurrency: 'TRY', valueAddedTaxIncluded: false } } } : {}) });
 
 const hesap = id => `<form class="hesap" id="${id}" onsubmit="return false" aria-label="Web sitesi fiyat hesaplayıcı">
-<output for="${id}-s" aria-live="polite"><span>${F.taban.toLocaleString('tr-TR')}</span><small>TL</small></output><p class="kdvli">+ KDV. KDV dahil ${tl(F.taban * 1.2)}</p>
+<output for="${id}-s" aria-live="polite"><span>${F.taban.toLocaleString('tr-TR')}</span><small>TL</small></output><p class="kdvli">+ KDV (toplam ${tl(F.taban * 1.2)})</p>
 <div class="ayar"><div><label for="${id}-s"><span>Sayfa sayısı</span><span class="sayi">10</span></label><input type="range" id="${id}-s" name="sayfa" min="5" max="40" step="1" value="10"></div>
 <div class="dil" role="radiogroup" aria-label="Dil sayısı"><span>Dil sayısı</span><div class="sekler">${[1, 2, 3, 4].map(n => `<label><input type="radio" name="dil" value="${n}"${n === 1 ? ' checked' : ''} aria-label="${n} dil"><span>${n}</span></label>`).join('')}</div></div>
 <label class="onay"><input type="checkbox" name="panel"><i></i><span>Yönetim paneli ve eğitimi</span></label>
@@ -41,9 +41,10 @@ const form = `<form class="teklif form kutu"><div><label for="t-ad">Adınız vey
 
 // Logo satır içi: K harfindeki imleç yanıp söner
 const LOGO = oku('logo-ic.svg').trim();
-const ustHtml = p => `<header class="ust"><div class="w"><a class="logo" href="/" aria-label="Kocaeli Web Tasarım ana sayfa">${LOGO}</a>
+const ATAK = (k = '') => `<a class="atak${k}" href="https://www.atakdomain.com/" rel="noopener"><span>bir</span><img src="/assets/atak-domain.svg" width="109" height="30" alt="Atak Domain"><span>projesidir</span></a>`;
+const ustHtml = p => `<header class="ust"><div class="w"><a class="logo" href="/" aria-label="Kocaeli Web Tasarım ana sayfa">${LOGO}</a>${ATAK()}
 <button class="mac" aria-label="Menü" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.600"/></svg></button>
-<nav id="menu" aria-label="Ana menü"><ul>${MENU.map(([u, t]) => `<li><a href="${u}"${u === p.u ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
+<nav id="menu" aria-label="Ana menü"><ul>${MENU.map(([u, t]) => `<li><a href="${u}"${u === p.u ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul>${ATAK(' menude')}</nav>
 <a class="btn" href="tel:${A.tel}">${A.telYazi}</a></div></header>`;
 
 const altHtml = `<footer class="b"><div class="w"><div class="sut"><div><p>Kocaeli Web Tasarım bir <a href="https://www.atakdomain.com/" style="padding:0;text-decoration:underline">Atak Domain</a> projesidir.</p><p>${A.adres}<br>${A.ilce} / ${A.il}<br><a href="tel:${A.tel}">${A.telYazi}</a><br><a href="mailto:${A.mail}">${A.mail}</a></p></div>
@@ -100,7 +101,7 @@ const SSS = [
 ];
 yaz({ u: '/', baslik: 'Kocaeli Web Tasarım | 10.000 TL’den, 5 İş Gününde Yayında', desc: 'Kocaeli web tasarım: fiyatı açık, süresi belli. 10 sayfaya kadar kurumsal site 10.000 TL + KDV, 5 iş günü. Fiyatınızı hesaplayın, sitenizin taslağını görün.',
   ld: [hizmetLd('Kocaeli web tasarım', '/', true), sssLd(SSS)],
-  govde: `<section class="zemin giris duran"><canvas class="halka" aria-hidden="true"></canvas><div class="w"><h1>Kocaeli web tasarım, 5 iş gününde yayında</h1>
+  govde: `<section class="zemin giris duran"><canvas class="halka" aria-hidden="true"></canvas><div class="w">${ATAK(' rozet')}<h1>Kocaeli web tasarım, 5 iş gününde yayında</h1>
 <div class="altta"><p>Firmanıza özel tasarlanır, telefonda da bilgisayarda da hızlı açılır. Kurumsal siteler ${tl(F.taban)} + KDV’den başlar.</p><div class="sira"><a class="btn" href="#canli">Sitenizi şimdi görün</a><a class="btn ikinci" href="${wa(WAT)}">WhatsApp’tan yazın</a></div></div></div><p class="not">Konsept tasarımlar. Çevirmek için sürükleyin.</p></section>
 <section class="canli" id="canli"><div class="w"><div class="ust2"><h2>Adınızı yazın, siteniz açılsın</h2><div><label for="firma">Firmanızın adı</label><input id="firma" autocomplete="off" maxlength="24" placeholder="${SEKTOR[ilk].ornek}"></div></div>
 <fieldset class="sekt" id="sektor"><legend>Ne iş yapıyorsunuz?</legend>${Object.entries(SEKTOR).map(([k, v]) => `<label><input type="radio" name="sektor" value="${k}"${k === ilk ? ' checked' : ''}><span>${v.ad}</span></label>`).join('')}</fieldset></div>
