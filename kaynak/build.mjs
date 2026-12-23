@@ -41,17 +41,16 @@ const form = `<form class="teklif form kutu"><div><label for="t-ad">Adınız vey
 
 // Logo satır içi: K harfindeki imleç yanıp söner
 const LOGO = oku('logo-ic.svg').trim();
-const ATAK = (k = '') => `<a class="atak${k}" href="https://www.atakdomain.com/" rel="noopener"><span>bir</span><img src="/assets/atak-domain.svg" width="109" height="30" alt="Atak Domain"><span>projesidir</span></a>`;
-const ustHtml = p => `<header class="ust"><div class="w"><a class="logo" href="/" aria-label="Kocaeli Web Tasarım ana sayfa">${LOGO}</a>${ATAK()}
+const ustHtml = p => `<header class="ust"><div class="w"><a class="logo" href="/" aria-label="Kocaeli Web Tasarım ana sayfa">${LOGO}</a>
 <button class="mac" aria-label="Menü" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.600"/></svg></button>
-<nav id="menu" aria-label="Ana menü"><ul>${MENU.map(([u, t]) => `<li><a href="${u}"${u === p.u ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul>${ATAK(' menude')}</nav>
+<nav id="menu" aria-label="Ana menü"><ul>${MENU.map(([u, t]) => `<li><a href="${u}"${u === p.u ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
 <a class="btn" href="tel:${A.tel}">${A.telYazi}</a></div></header>`;
 
 const altHtml = `<footer class="b"><div class="w"><div class="sut"><div><p>Kocaeli Web Tasarım bir <a href="https://www.atakdomain.com/" style="padding:0;text-decoration:underline">Atak Domain</a> projesidir.</p><p>${A.adres}<br>${A.ilce} / ${A.il}<br><a href="tel:${A.tel}">${A.telYazi}</a><br><a href="mailto:${A.mail}">${A.mail}</a></p></div>
 <div><h2>Hizmetler</h2><ul><li><a href="/kocaeli-kurumsal-web-tasarim.asp">Kurumsal web tasarım</a></li><li><a href="/kocaeli-eticaret-sitesi.asp">E-ticaret sitesi</a></li><li><a href="/kocaeli-web-tasarim-fiyatlari.asp">Web tasarım fiyatları</a></li><li><a href="/web-sitesi-yaptirmak.asp">Web sitesi yaptırma rehberi</a></li><li><a href="/teklif-al.asp">Teklif al</a></li></ul></div>
 <div><h2>Araçlar ve kurumsal</h2><ul><li><a href="/domain-sorgulama.asp">Domain sorgulama</a></li><li><a href="/whois-sorgulama.asp">Whois sorgulama</a></li><li><a href="/dns-sorgulama.asp">DNS sorgulama</a></li><li><a href="/referanslar.asp">Referanslar</a></li><li><a href="/hakkimizda.asp">Hakkımızda</a></li><li><a href="/gizlilik.asp">Gizlilik</a></li></ul></div>
 <div><h2>Kocaeli’nin ilçeleri</h2><ul class="iki2">${ILCE.map(i => `<li><a href="/${i.s}-web-tasarim.asp">${i.ad} web tasarım</a></li>`).join('')}</ul></div></div>
-${LOGO.replace('<svg', '<svg class="devlogo"')}<div class="son"><span>© 2026 Kocaeli Web Tasarım</span><span>${A.unvan}</span></div></div></footer>
+${LOGO.replace('<svg', '<svg class="devlogo"')}<div class="son"><span>© 2026 Kocaeli Web Tasarım · Bir <a href="https://www.atakdomain.com/" rel="noopener">Atak Domain</a> projesidir.</span><span>${A.unvan}</span></div></div></footer>
 <div class="mobil"><a href="tel:${A.tel}">Hemen ara</a><a href="${wa(WAT)}">WhatsApp</a></div>`;
 
 const ASP = '<%@ CodePage=65001 %><% Response.Charset = "utf-8" %>';
@@ -101,7 +100,7 @@ const SSS = [
 ];
 yaz({ u: '/', baslik: 'Kocaeli Web Tasarım | 10.000 TL’den, 5 İş Gününde Yayında', desc: 'Kocaeli web tasarım: fiyatı açık, süresi belli. 10 sayfaya kadar kurumsal site 10.000 TL + KDV, 5 iş günü. Fiyatınızı hesaplayın, sitenizin taslağını görün.',
   ld: [hizmetLd('Kocaeli web tasarım', '/', true), sssLd(SSS)],
-  govde: `<section class="zemin giris duran"><canvas class="halka" aria-hidden="true"></canvas><div class="w">${ATAK(' rozet')}<h1>Kocaeli web tasarım, 5 iş gününde yayında</h1>
+  govde: `<section class="zemin giris duran"><canvas class="halka" aria-hidden="true"></canvas><div class="w"><h1>Kocaeli web tasarım, 5 iş gününde yayında</h1>
 <div class="altta"><p>Firmanıza özel tasarlanır, telefonda da bilgisayarda da hızlı açılır. Kurumsal siteler ${tl(F.taban)} + KDV’den başlar.</p><div class="sira"><a class="btn" href="#canli">Sitenizi şimdi görün</a><a class="btn ikinci" href="${wa(WAT)}">WhatsApp’tan yazın</a></div></div></div><p class="not">Konsept tasarımlar. Çevirmek için sürükleyin.</p></section>
 <section class="canli" id="canli"><div class="w"><div class="ust2"><h2>Adınızı yazın, siteniz açılsın</h2><div><label for="firma">Firmanızın adı</label><input id="firma" autocomplete="off" maxlength="24" placeholder="${SEKTOR[ilk].ornek}"></div></div>
 <fieldset class="sekt" id="sektor"><legend>Ne iş yapıyorsunuz?</legend>${Object.entries(SEKTOR).map(([k, v]) => `<label><input type="radio" name="sektor" value="${k}"${k === ilk ? ' checked' : ''}><span>${v.ad}</span></label>`).join('')}</fieldset></div>
